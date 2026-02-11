@@ -1,0 +1,33 @@
+[project]
+name = "polymarket-15m-bot"
+version = "0.1.0"
+description = "Latency-aware observer bot scaffold for Polymarket 15-minute crypto markets"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "aiohttp>=3.10.11",
+  "py-clob-client",
+  "python-dotenv>=1.0.1",
+  "websockets>=13.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.4",
+  "pytest-asyncio>=0.24.0"
+]
+
+[project.scripts]
+polymarket-bot = "polymarket_bot.cli:main"
+polymarket-creds = "polymarket_bot.tools.polymarket_creds:main"
+polymarket-check = "polymarket_bot.tools.polymarket_check:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["polymarket_bot*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
